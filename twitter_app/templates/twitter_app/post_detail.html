@@ -1,0 +1,36 @@
+{% extends 'twitter_app/base.html' %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+<p>Author: {{ post.user }}</p>
+{% if post.image %}
+    <img src="{{ post.image.url }}" style="max-width: 500px; height: auto; display: block; margin-bottom: 20px;">
+{% endif %}
+<p>{{ post.content }}</p>
+
+<h2>Комментарии</h2>
+{% if comments %}
+    <ul>
+        {% for comment in  comments %}
+            <li>
+                <p>{{ comment.user }}: {{ comment.text }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Комментариев пока нет</p>
+{% endif %}
+
+{% if user.is_authenticated %}
+    <form method="post">
+        {% csrf_token %}
+        {{ comment_form.as_p }}
+        <button type="submit">Добавить Комментарии</button>
+    </form>
+{% else %}
+    <p><a href="{% url 'register' %}">Войдите</a> что бы оставить комментарии</p>
+{% endif %}
+
+<p><a href="{% url 'posts' %}">Назад к постам</a></p>
+
+{% endblock content %}

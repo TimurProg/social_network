@@ -1,0 +1,20 @@
+{% extends 'twitter_app/base.html' %}
+
+{% block content %}
+<h2>Лента</h2>
+
+
+{% for post in posts %}
+    <div style="border: 1px solid #ccc; margin-bottom: 20px; padding: 10px;">
+        <p><strong>{{ post.user.first_name }}</strong>| {{ created_at }}</p>
+        <p>{{ post.content }}</p>
+        {% if post.image %}
+            <img src="{{ post.image.url }}" width="300">
+        {% endif %}
+        <a href="{% url 'post_detail' post.id %}" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-full shadow transition duration-200">
+            💬 Комментировать
+        </a>
+
+    </div>
+{% endfor %}
+{% endblock content %}
